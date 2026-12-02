@@ -117,6 +117,7 @@ export function computeLocalStreakStats(medicines = [], doseLogs = [], days = 30
 export const AppProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('mg_token') || null);
   const [user, setUser] = useState(null);
+  const userId = user?.id || user?._id || null;
   const [authStatus, setAuthStatus] = useState(localStorage.getItem('mg_token') ? 'loading' : 'unauthenticated');
 
   const [medicines, setMedicines] = useState([]);
@@ -149,7 +150,7 @@ export const AppProvider = ({ children }) => {
     const ownerId = user?.id || user?._id;
     if (!ownerId) return;
     localStorage.setItem(`${STORAGE_KEYS.medicines}:${ownerId}`, JSON.stringify(medicines));
-    offlineDb.setMedicines(medicines, ownerId).catch(() => {});
+    offlineDb.setMedicines(medicines, ownerId).catch(() => { });
   }, [medicines, user]);
 
   useEffect(() => {
@@ -424,7 +425,7 @@ export const AppProvider = ({ children }) => {
               completedAt: confirmedAt,
               notes,
             })
-            .catch(() => {});
+            .catch(() => { });
           return;
         }
         addNotification('danger', `Dose status was not synchronized: ${error.message}`);
@@ -490,8 +491,7 @@ export const AppProvider = ({ children }) => {
     });
     addNotification(
       'success',
-      `Logged new data point for ${
-        type === 'bloodPressure' ? 'Blood Pressure' : type === 'bloodGlucose' ? 'Blood Glucose' : 'Heart Rate'
+      `Logged new data point for ${type === 'bloodPressure' ? 'Blood Pressure' : type === 'bloodGlucose' ? 'Blood Glucose' : 'Heart Rate'
       }`
     );
   };
@@ -516,7 +516,7 @@ export const AppProvider = ({ children }) => {
       if (res?.success && res.data) {
         setUser(res.data);
       }
-    } catch (_err) {}
+    } catch (_err) { }
     addNotification('success', 'Profile and Emergency Contact updated successfully');
   };
 
