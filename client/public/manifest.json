@@ -1,0 +1,17 @@
+{
+  "short_name": "MediGuard AI",
+  "name": "MediGuard AI Health Companion",
+  "description": "Intelligent multi-user health portal and medication reminder companion.",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0F766E",
+  "display": "standalone",
+  "orientation": "portrait"
+}
